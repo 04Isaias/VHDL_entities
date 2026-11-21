@@ -35,7 +35,7 @@
 !/5_stopwatch/**/*.v
 !/5_stopwatch/**/*.vhd
 
-/6_stopwatch/**
-!/6_stopwatch/**/
-!/6_stopwatch/**/*.v
-!/6_stopwatch/**/*.vhd
+/6_enhanced_stopwatch/**
+!/6_enhanced_stopwatch/**/
+!/6_enhanced_stopwatch/**/*.v
+!/6_enhanced_stopwatch/**/*.vhd

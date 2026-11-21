@@ -1,10 +1,10 @@
 -- November 21, 2026
 -- Isaias M Ramirez
--- The circuit describes a decimal resetwatch
--- The resetwatch can count from 00.0 to 99.9[s]
+-- The circuit describes a decimal stopwatch
+-- The stopwatch can count from 00.0 to 99.9[s]
 -- Each decimal digit is output in BCD format
 -- This design defaults to be used with a 50[MHz] input clock
--- gDVSR is made a generic so that the resetwatch is generic to the clk used
+-- gDVSR is made a generic so that the stopwatch is generic to the clk used
 -- gDVSR is 1 ms in nano seconds, so 1[ms] = gDVSR = 1/f * k 
 -- Where constant k can be solved for if the frequecy of the clock is known.
 -- The design is derived from:
