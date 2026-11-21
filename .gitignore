@@ -1,6 +1,6 @@
-binary_decoder/db
-binary_decoder/incremental_db
-binary_decoder/output_files
+1_binary_decoder/db
+1_binary_decoder/incremental_db
+1_binary_decoder/output_files
 .sigasi/
 *.sigasi
 *.qdf
@@ -11,21 +11,31 @@ binary_decoder/output_files
 *.mpf
 *.wlf
 *.bak
-barrel_shifter/work/
-binary_decoder/binary_decoder_lib/
+2_barrel_shifter/work/
+1_binary_decoder/binary_decoder_lib/
 **/db/
 
-/barrel_shifter/**
-!/barrel_shifter/**/
-!/barrel_shifter/**/*.v
-!/barrel_shifter/**/*.vhd
+/2_barrel_shifter/**
+!/2_barrel_shifter/**/
+!/2_barrel_shifter/**/*.v
+!/2_barrel_shifter/**/*.vhd
 
-/binary_decoder/**
-!/binary_decoder/**/
-!/binary_decoder/**/*.v
-!/binary_decoder/**/*.vhd
+/1_binary_decoder/**
+!/1_binary_decoder/**/
+!/1_binary_decoder/**/*.v
+!/1_binary_decoder/**/*.vhd
 
-/HEX_to_seven_segment_disp/**
-!/HEX_to_seven_segment_disp/**/
-!/HEX_to_seven_segment_disp/**/*.v
-!/HEX_to_seven_segment_disp/**/*.vhd
+/3_HEX_to_seven_segment_disp/**
+!/3_HEX_to_seven_segment_disp/**/
+!/3_HEX_to_seven_segment_disp/**/*.v
+!/3_HEX_to_seven_segment_disp/**/*.vhd
+
+/5_stopwatch/**
+!/5_stopwatch/**/
+!/5_stopwatch/**/*.v
+!/5_stopwatch/**/*.vhd
+
+/6_stopwatch/**
+!/6_stopwatch/**/
+!/6_stopwatch/**/*.v
+!/6_stopwatch/**/*.vhd
