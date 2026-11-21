@@ -15,7 +15,7 @@ use IEEE.NUMERIC_STD.all;
 
 entity enhanced_stopwatch is
     generic (
-        gDVSR : integer := 1_000_000
+        gDVSR : integer := 5_000_000
     );
     port(
         clk                    :   in  STD_LOGIC;
