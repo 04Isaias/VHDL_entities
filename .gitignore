@@ -39,3 +39,12 @@
 !/6_enhanced_stopwatch/**/
 !/6_enhanced_stopwatch/**/*.v
 !/6_enhanced_stopwatch/**/*.vhd
+
+/7_parking_occupancy_counter/**
+!/7_parking_occupancy_counter/**/
+!/7_parking_occupancy_counter/**/*.v
+!/7_parking_occupancy_counter/**/*.vhd
+!/7_parking_occupancy_counter/**/*.tcl
+!/7_parking_occupancy_counter/**/*.bat
+!/7_parking_occupancy_counter/**/*.txt
+7_parking_occupancy_counter/quartus_prj/db/

@@ -1,4 +1,4 @@
--- November 22, 2026
+-- November 26, 2026
 -- Isaias M Ramirez
 -- The circuit describes a parkinglot occupancy counter system
 -- the system is made up of two compoenents:
@@ -25,7 +25,6 @@ entity parking_occupancy_sys is
         error         : out STD_LOGIC;
         vehicle_count : out STD_LOGIC_VECTOR(gCOUNTER_BITS -1 downto 0)
     );
-begin
 end entity parking_occupancy_sys;
 
 architecture arch of parking_occupancy_sys is 
@@ -46,7 +45,7 @@ architecture arch of parking_occupancy_sys is
     component generic_counter is 
         generic(
             gCOUNTER_BITS : integer;
-            gMAX_COUNT    : integer;
+            gMAX_COUNT    : integer
         );
         port(
             clk           : in STD_LOGIC;
@@ -54,7 +53,7 @@ architecture arch of parking_occupancy_sys is
             en            : in STD_LOGIC;
             decrement     : in STD_LOGIC;     
 
-            count         : out STD_LOGIC_VECTOR(gCOUNTER_BITS - 1 downto 0);
+            count         : out STD_LOGIC_VECTOR(gCOUNTER_BITS - 1 downto 0)
         );
     end component;
     --signals

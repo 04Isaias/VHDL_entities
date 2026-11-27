@@ -36,8 +36,12 @@ begin
     
     -- next state determination
     sNext_State <=  IDLE        when (sensor_a = '0' AND sensor_b = '0') else
-                    ENTERING    when (sensor_a = '1' AND sensor_b = '0'AND sCurrent_State /= LEAVING) else
-                    LEAVING     when (sensor_a = '0' AND sensor_b = '1' AND sCurrent_State /= ENTERING) else
+                    ENTERING    when (sensor_a = '1' AND sensor_b = '0' 
+                                      AND 
+                                      (sCurrent_State = IDLE OR sCurrent_State = IN_PRESENT OR sCurrent_State = ENTERING)) else
+                    LEAVING     when (sensor_a = '0' AND sensor_b = '1' 
+                                      AND
+                                      (sCurrent_State = IDLE OR sCurrent_State = OUT_PRESENT OR sCurrent_State = LEAVING)) else
                     IN_PRESENT  when ((sensor_a = '1' AND sensor_b = '1' AND (sCurrent_State = ENTERING OR sCurrent_State = IN_PRESENT))
                                       OR 
                                       (sensor_a = '0' AND sensor_b = '1' AND sCurrent_State = IN_PRESENT)) else

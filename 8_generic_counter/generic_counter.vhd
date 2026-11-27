@@ -24,12 +24,12 @@ entity generic_counter is
         en            : in STD_LOGIC;
         decrement     : in STD_LOGIC;     
 
-        count         : out STD_LOGIC_VECTOR(gCOUNTER_BITS - 1 downto 0);
+        count         : out STD_LOGIC_VECTOR(gCOUNTER_BITS - 1 downto 0)
     );
 end generic_counter;
 
 architecture synch of generic_counter is
-    subtype t_Valid_Range is integer range 0 to gMAX_COUNT -1;
+    subtype t_Valid_Range is integer range 0 to gMAX_COUNT;
     signal  sCount    : t_Valid_Range;
 begin
 
@@ -40,7 +40,7 @@ begin
             else
                 if(en = '1' AND decrement = '1' AND sCount > 0) then
                     sCount <= sCount - 1;
-                elsif (en = '1' AND decrement = '1' AND sCount <= gMAX_COUNT) then
+                elsif (en = '1' AND decrement = '0' AND sCount < gMAX_COUNT) then
                     sCount <= sCount + 1;
                 end if;
             end if;
