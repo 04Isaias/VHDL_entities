@@ -152,8 +152,8 @@ parking_occupancy_sys #(
 ) my_parking_lot_sys (
 	.clk(MAX10_CLK1_50),
 	.reset(SW[0]),
-	.sensor_a(~KEY[0]),
-	.sensor_b(~KEY[1]),
+	.sensor_a(SW[8]),
+	.sensor_b(SW[9]),
 	.error(LEDR[0]),
 	.vehicle_count(vehicle_count)
 );
