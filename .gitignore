@@ -48,3 +48,11 @@
 !/7_parking_occupancy_counter/**/*.bat
 !/7_parking_occupancy_counter/**/*.txt
 7_parking_occupancy_counter/quartus_prj/db/
+
+/9_Binary_to_BCD/**
+!/9_Binary_to_BCD/**/
+!/9_Binary_to_BCD/**/*.v
+!/9_Binary_to_BCD/**/*.vhd
+!/9_Binary_to_BCD/**/*.tcl
+!/9_Binary_to_BCD/**/*.bat
+!/9_Binary_to_BCD/**/*.txt

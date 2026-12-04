@@ -67,8 +67,6 @@ begin
     begin
         if(rising_edge(clk)) then
             if(reset = '1')then
-                car_enter  <= '0';
-                car_exit   <= '0';
                 sCar_Enter <= '0';
                 sCar_Exit  <= '0';
                 err        <= '0';
@@ -85,13 +83,11 @@ begin
                 elsif(sCurrent_State = ERROR OR sNext_State = ERROR) then
                     err        <= '1';
                 end if;
-                car_enter  <= sCar_Enter;
-                car_exit   <= sCar_Exit;
             end if;
         end if;
     end process output_proc;
-    
-
-
+    -- output
+    car_enter  <= sCar_Enter;
+    car_exit   <= sCar_Exit;
 
 end architecture Hybrid_FSM;
