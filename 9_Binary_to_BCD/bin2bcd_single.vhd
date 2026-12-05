@@ -1,4 +1,4 @@
--- December 12, 2026
+-- December 5, 2026
 -- Isaias M Ramirez
 -- The circuit describes a binary to bcd format converter for a 4-bit input
 -- for a 4 bit input and a single BCD Digit
