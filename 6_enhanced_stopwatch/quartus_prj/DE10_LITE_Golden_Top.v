@@ -135,43 +135,143 @@ localparam radixOff = 1'b1;
 //=======================================================
 //  REG/WIRE declarations
 //=======================================================
-wire	[3:0] wHex0_BCD;
-wire	[3:0] wHex1_BCD;
-wire	[3:0] wHex2_BCD;
-wire	[3:0] wHex3_BCD;
+wire	[3:0] wHex0, wHex1, wHex2, wHex3;
+reg		[3:0] BCD0_reg, BCD1_reg, BCD2_reg, BCD3_reg;
+reg		[3:0] wBCD0, wBCD1, wBCD2, wBCD3;
+reg 	[3:0] Hex0_reg, Hex0_reg1;
+reg		start_reg, start1_reg, start2_reg, start3_reg;
+wire 	wBCD0_done, wBCD1_done, wBCD2_done, wBCD3_done;
+wire	wClk, wReset; 
+assign wClk = MAX10_CLK1_50;
+assign wReset = ~KEY[0];
 
+//=======================================================
+//  Control BCD conversion logic
+//=======================================================
+//Register lower digit
+always @(posedge wClk) begin
+	if(wReset == 1'b1)begin
+		Hex0_reg	<= 4'b0000;
+		Hex0_reg1	<= 4'b0000;
+	end else begin
+		Hex0_reg 	<= wHex0;	
+		Hex0_reg1 	<= Hex0_reg;	
+	end
+end
+//start conversion on change of lower digit
+always @(posedge wClk) begin
+	if(wReset == 1'b1)begin
+		start_reg	<= 1'b0;
+		start1_reg	<= 1'b0;
+		start2_reg	<= 1'b0;
+		start3_reg	<= 1'b0;		
+	end else begin
+		if (Hex0_reg != Hex0_reg1)begin
+			start_reg <= 1'b1;
+			start1_reg <= 1'b1;
+			start2_reg <= 1'b1;
+			start3_reg <= 1'b1;
+		end else  begin
+			if(wBCD0_done) start_reg <= 1'b0;
+			if(wBCD1_done) start1_reg <= 1'b0;
+			if(wBCD2_done) start2_reg <= 1'b0;
+			if(wBCD3_done) start3_reg <= 1'b0;
+		end
+			
+	end
+		
+end
+//register all BCD digits, only update on done tick.
+always @(posedge wClk) begin
+	if(wReset == 1'b1)begin
+		BCD0_reg	<= 4'b0000;
+		BCD1_reg	<= 4'b0000;
+		BCD2_reg	<= 4'b0000;
+		BCD3_reg	<= 4'b0000;
+	end else begin
+		if(wBCD0_done) BCD0_reg 	<= wBCD0;			
+		if(wBCD0_done) BCD1_reg 	<= wBCD1;			
+		if(wBCD2_done) BCD2_reg 	<= wBCD2;			
+		if(wBCD3_done) BCD3_reg 	<= wBCD3;			
+	end
+end
 //=======================================================
 //  Structural coding
 //=======================================================
 enhanced_stopwatch #(
 	.gdvsr(cDVSR)
 ) my_stopwatch (
-	.clk(MAX10_CLK1_50),
+	.clk(wClk),
 	.start(SW[0]),
-	.reset(~KEY[0]),
+	.reset(wReset),
 	.count_up(SW[1]),
-	.d3(wHex3_BCD),
-	.d2(wHex2_BCD),
-	.d1(wHex1_BCD),
-	.d0(wHex0_BCD)
+	.d3(wHex3),
+	.d2(wHex2),
+	.d1(wHex1),
+	.d0(wHex0)
 );
+
+//BIN to BCD 
+bin2bcd_single to_bcd0(
+	.clk(wClk),
+	.reset(wReset),
+	.start(start_reg),
+	.bin(wHex0),
+	.ready(),
+	.done_tick(wBCD0_done),
+	.bcd(wBCD0),
+	.bcd_carry()
+);
+bin2bcd_single to_bcd1(
+	.clk(wClk),
+	.reset(wReset),
+	.start(start1_reg),
+	.bin(wHex1),
+	.ready(),
+	.done_tick(wBCD1_done),
+	.bcd(wBCD1),
+	.bcd_carry()
+);
+bin2bcd_single to_bcd2(
+	.clk(wClk),
+	.reset(wReset),
+	.start(start2_reg),
+	.bin(wHex2),
+	.ready(),
+	.done_tick(wBCD2_done),
+	.bcd(wBCD2),
+	.bcd_carry()
+);
+bin2bcd_single to_bcd3(
+	.clk(wClk),
+	.reset(wReset),
+	.start(start3_reg),
+	.bin(wHex3),
+	.ready(),
+	.done_tick(wBCD3_done),
+	.bcd(wBCD3),
+	.bcd_carry()
+);
+
+
+//connect up displays
 hex_to_7seg ms_disp (
-	.hex(wHex0_BCD),
+	.hex(BCD0_reg),
 	.dp (radixOff),
 	.sseg(HEX0)
 );
 hex_to_7seg s_disp (
-	.hex(wHex1_BCD),
+	.hex(BCD1_reg),
 	.dp (~radixOff),
 	.sseg(HEX1)
 );
 hex_to_7seg s10_disp (
-	.hex(wHex2_BCD),
+	.hex(BCD2_reg),
 	.dp (radixOff),
 	.sseg(HEX2)
 );
 hex_to_7seg min_disp (
-	.hex(wHex3_BCD),
+	.hex(BCD3_reg),
 	.dp (~radixOff),
 	.sseg(HEX3)
 );

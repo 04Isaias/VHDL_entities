@@ -2,7 +2,7 @@
 -- Isaias M Ramirez
 -- The circuit describes a decimal stopwatch
 -- The enhanced stopwatch can count from 0.00.0 to 9.59.9 in M.SS.mS
--- Each decimal digit is output in BCD format
+-- Each decimal digit is output in seperate 4 bit number
 -- This design defaults to be used with a 50[MHz] input clock
 -- gDVSR is made a generic so that the stopwatch is generic to the clk used
 -- gDVSR is 1 ms in nano seconds, so 1[ms] = gDVSR = 1/f * k 
