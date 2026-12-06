@@ -56,3 +56,11 @@
 !/9_Binary_to_BCD/**/*.tcl
 !/9_Binary_to_BCD/**/*.bat
 !/9_Binary_to_BCD/**/*.txt
+
+/10_Adhoc_VGA_Controller/**
+!/10_Adhoc_VGA_Controller/**/
+!/10_Adhoc_VGA_Controller/**/*.v
+!/10_Adhoc_VGA_Controller/**/*.vhd
+!/10_Adhoc_VGA_Controller/**/*.tcl
+!/10_Adhoc_VGA_Controller/**/*.bat
+10_Adhoc_VGA_Controller/quartus_prj/db
